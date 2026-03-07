@@ -1,51 +1,73 @@
 import './Apppp.css';
+import profilePics from './assets/images/profile-pic.jpg';
+import ProfileCard from './ProfileCard';
 import Button from './Button';
-import Greeting from './Greeting';
-import pic from '@/assets/images/person-island.jpg';
-import flower from '/flower.jpg';
 
-// In this file
-
-// Component 2 - Parent
 function Apppp() {
-  const firstName = 'Donata';
-  const age = 20;
-  // const now = new Date();
-  // const year = now.getFullYear();
-  // const isLoggedIn = false;
+  const users = [
+    {
+      id: 1,
+      name: 'Alex',
+      pic: profilePics,
+      role: 'Frontend Dev',
+      bio: 'Passionate about building beautiful user interfaces.',
+    },
+
+    {
+      id: 2,
+      name: 'Bello',
+      pic: profilePics,
+      role: 'Backend Dev',
+      bio: 'Passionate about building beautiful user interfaces.',
+    },
+
+    {
+      id: 3,
+      name: 'Richard',
+      pic: profilePics,
+      role: 'DevOps',
+      bio: 'Passionate about building beautiful user interfaces.',
+    },
+  ];
 
   return (
     <div>
-      <Greeting name={firstName} age={age} />
-      <Greeting name="Evangel" age={age} />
-      <Greeting name="Ridwan" age={age} />
+      <Button>Load users</Button>
+      {/* <ProfileCard userProfile={userProfile} /> */}
 
-      <h2>This is my small Application</h2>
-      <Button name={firstName} age={age} />
+      {/* {users.map(function (user, ind) {
+        return (
+          <ProfileCard
+            key={user.id}
+            name={user.name}
+            pic={user.pic}
+            role={user.role}
+            bio={user.bio}
+          />
+        );
+      })} */}
 
-      <img src={pic} alt="" width="600" />
-      <img src={flower} alt="" width="600" />
+      {users.map((user) => (
+        <ProfileCard
+          key={user.id}
+          name={user.name}
+          pic={user.pic}
+          // role={user.role}
+          // bio={user.bio}
+          {...user}
+        />
+      ))}
+
+      <Button>Click Me</Button>
+
+      {/* <ProfileCard
+        name={userProfile.name}
+        pic={userProfile.pic}
+        role={userProfile.role}
+        bio={userProfile.bio}
+      /> */}
     </div>
   );
 }
 
 export default Apppp;
-
-// function noName(params) {
-//   console.log(params);  // john
-// }
-
-// noName('John');
-
-//  <h2 id="" className="heading">
-//         Hello {firstName}
-//       </h2>
-//       <p>This {year} is a new year</p>
-//       <p>2 + 2 = {2 + 2}</p>
-
-//       <p>
-//         Status: {/* Ternary Operator */}
-//         {isLoggedIn ? 'Welcome, you are already logged in' : 'Please, log in'}
-//       </p>
-
-//       <Button />
